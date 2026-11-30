@@ -16,6 +16,8 @@
       optimise = "nix-store --optimise";
       clean-dotnet = "rm -rf ~/.nuget/packages";
       warp = "sudo warp-svc";
+      headless = "sudo systemctl stop greetd";
+      gui = "sudo systemctl start greetd";
     };
     functions = {
       try = {
@@ -33,5 +35,11 @@
         '';
       };
     };
+    plugins = [
+      {
+        name = "fzf-fish";
+        src = pkgs.fishPlugins.fzf-fish.src;
+      }
+    ];
   };
 }

@@ -42,7 +42,7 @@
     };
     style = ''
       * {
-        font-family: "JetBrainsMono Nerd Font";
+        font-family: "JetBrains Mono", "Symbols Nerd Font";
         font-size: 12px;
         min-height: 0;
       }

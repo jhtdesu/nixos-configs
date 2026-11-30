@@ -30,7 +30,6 @@
     enable = true;
     extraPackages = with pkgs; [
       intel-media-driver
-      intel-vaapi-driver
     ];
   };
 
@@ -53,6 +52,6 @@
   documentation.nixos.enable = false;
   documentation.man.enable = false;
 
-  fonts.packages = with pkgs; [ jetbrains-mono ];
+  fonts.packages = with pkgs; [ jetbrains-mono nerd-fonts.symbols-only ];
   fonts.fontconfig.enable = true;
 }

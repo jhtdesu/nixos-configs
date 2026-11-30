@@ -13,7 +13,7 @@
       width = 300;
       height = 100;
       padding = "12";
-      font = "JetBrainsMono Nerd Font 11";
+      font = "JetBrains Mono 11";
       "[app-name='Wayland Diagnose']" = {
         invisible = 1;
       };

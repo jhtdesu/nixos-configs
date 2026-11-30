@@ -7,7 +7,7 @@
       background-blur-radius = 20;
       window-padding-x = 10;
       window-padding-y = 10;
-      font-family = "JetBrainsMono Nerd Font";
+      font-family = "JetBrains Mono";
       font-size = 11;
     };
   };

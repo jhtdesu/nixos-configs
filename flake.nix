@@ -9,10 +9,9 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, ... }: {
     nixosConfigurations.jhtdesu = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
       modules = [
         ./hosts/jhtdesu/configuration.nix
         home-manager.nixosModules.home-manager
@@ -20,12 +19,9 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.backupFileExtension = "backup";
-	  home-manager.extraSpecialArgs = { inherit inputs; };
           home-manager.users.yukii = {
-	    imports = [
-	    ./home
-	    ];
-	  };
+            imports = [ ./home ];
+          };
         }
       ];
     };

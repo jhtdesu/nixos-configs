@@ -1,10 +1,12 @@
-{ config, pkgs, inputs, ... }: {
+{ pkgs, ... }: {
   imports = [
     ./hardware-configuration.nix
     ./boot.nix
     ../../modules/system.nix
     ../../modules/desktop.nix
     ../../modules/dev-tools.nix
+    ../../modules/server.nix
+    ../../modules/ai.nix
   ];
 
   networking.hostName = "jhtdesu";
@@ -19,9 +21,9 @@
     shell = pkgs.fish;
   };
 
-  environment.pathsToLink = [ 
-    "/share/applications" 
-    "/share/xdg-desktop-portal" 
+  environment.pathsToLink = [
+    "/share/applications"
+    "/share/xdg-desktop-portal"
     "/share/niri"
   ];
 
@@ -45,7 +47,7 @@
   services.resolved.enable = true;
 
   environment.systemPackages = with pkgs; [
-    neovim git brave wget curl 
+    git brave wget curl
   ];
 
   environment.variables = {
@@ -53,5 +55,5 @@
     VISUAL = "nvim";
   };
 
-  system.stateVersion = "25.11"; 
+  system.stateVersion = "25.11";
 }

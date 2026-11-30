@@ -11,12 +11,11 @@
     google-cloud-sdk k6
 
     # CLI Utilities
-    btop fastfetch wget jq yazi bat fd ncdu
-    fishPlugins.fzf-fish
+    btop fastfetch wget jq yazi bat fd ncdu fzf
     codex
 
     # GUI/Desktop
-    fuzzel swaybg waypaper ghostty starship
+    fuzzel swaybg waypaper ghostty
     xwayland-satellite
 
     # Office

@@ -15,7 +15,7 @@
     kernelParams = [ "8250.nr_uarts=0" ];
   };
 
-  environment.systemPackages = [ 
+  environment.systemPackages = [
     pkgs.grub2 # This provides grub-reboot, grub-set-default, etc.
   ];
 }

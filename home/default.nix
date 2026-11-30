@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ pkgs, ... }: {
   home.username = "yukii";
   home.homeDirectory = "/home/yukii";
   home.stateVersion = "25.11";
@@ -43,7 +43,7 @@
   home.sessionVariables = {
     GTK_THEME = "Adwaita:dark";
     DOTNET_ROOT = "${pkgs.dotnet-sdk_8}";
-    EDITOR = "nvim";
     TERMINAL = "ghostty";
+    NIXOS_OZONE_WL = "1";
   };
 }
