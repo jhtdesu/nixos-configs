@@ -16,10 +16,20 @@
       optimise = "nix-store --optimise";
       clean-dotnet = "rm -rf ~/.nuget/packages";
       warp = "sudo warp-svc";
-      headless = "sudo systemctl stop greetd";
-      gui = "sudo systemctl start greetd";
     };
     functions = {
+      headless = {
+        body = ''
+          set -l bl /sys/class/backlight/intel_backlight/bl_power
+          if systemctl is-active --quiet greetd
+            sudo sh -c "trap \"\" HUP; systemctl stop greetd && sleep 1 && setterm --blank force --term linux > /dev/tty1 && { [ ! -w $bl ] || echo 4 > $bl; }"
+            and echo "Headless mode ON (greetd stopped, display off)"
+          else
+            sudo sh -c "{ [ ! -w $bl ] || echo 0 > $bl; } && setterm --blank poke --term linux > /dev/tty1 && systemctl start greetd"
+            and echo "Headless mode OFF (display on, greetd started)"
+          end
+        '';
+      };
       try = {
         body = ''
           set -l pkg $argv[1]

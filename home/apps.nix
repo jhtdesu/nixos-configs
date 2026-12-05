@@ -2,6 +2,7 @@
   home.packages = with pkgs; [
     # Dev Tools
     opencode dbeaver-bin dotnet-sdk_8 bun nodejs go
+    rustc cargo rustfmt clippy rust-analyzer gcc
     localsend lazydocker lazygit docker-compose
     unzip
 
@@ -11,7 +12,7 @@
     google-cloud-sdk k6
 
     # CLI Utilities
-    btop fastfetch wget jq yazi bat fd ncdu fzf
+    btop fastfetch wget jq yazi bat fd ncdu fzf tmux
     codex
 
     # GUI/Desktop
